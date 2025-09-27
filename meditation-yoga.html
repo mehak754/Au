@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditation & Wellness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .logo {
+            padding: 25px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00695c, #00796b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex: 1;
+        }
+
+        .nav-item {
+            margin: 5px 15px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #555;
+            border-radius: 8px;
+            transition: all 0.3s;
+            gap: 12px;
+        }
+
+        .nav-item a:hover {
+            background: #f5f5f5;
+            color: #4db6ac;
+        }
+
+        .nav-item.active a {
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            color: white;
+            box-shadow: 0 4px 10px rgba(77, 182, 172, 0.3);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .user-profile {
+            padding: 20px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 101;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            color: #4db6ac;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .page-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-logo svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00695c, #00796b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            color: white;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Centered Sessions Grid */
+        .sessions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+            justify-items: center;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .session-card {
+            width: 100%;
+            max-width: 350px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .session-icon {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .session-content {
+            padding: 20px;
+        }
+
+        .session-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .session-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .session-duration, .session-level {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .session-description {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .session-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .session-btn:hover {
+            background: linear-gradient(135deg, #26a69a, #66bb6a);
+            transform: translateY(-2px);
+        }
+
+        .benefits {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00695c;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4db6ac, #81c784);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .benefit-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .benefit-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Timer Modal Styles */
+        .timer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .timer-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #00695c;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .timer-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .timer-pause {
+            background: #ff9800;
+            color: white;
+        }
+
+        .timer-resume {
+            background: #4caf50;
+            color: white;
+        }
+
+        .timer-close {
+            background: #f44336;
+            color: white;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            color: #ff4081;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .sessions {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .filters {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .timer-display {
+                font-size: 2.5rem;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="logo-text">Aura</div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="fend.html">
+                    <i class="fas fa-home nav-icon"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="abhiay.html">
+                    <i class="fas fa-robot nav-icon"></i>
+                    <span>Abhiay</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="emotion-mirror.html">
+                    <i class="fas fa-smile nav-icon"></i>
+                    <span>Emotion Mirror</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="stress-relief.html">
+                    <i class="fas fa-spa nav-icon"></i>
+                    <span>Stress Relief</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="meditation-yoga.html">
+                    <i class="fas fa-leaf nav-icon"></i>
+                    <span>Meditation & Yoga</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <div>Student</div>
+                <div style="font-size: 12px; opacity: 0.8;">Your wellness journey</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <header>
+            <div class="page-logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                </svg>
+            </div>
+            <h1>Meditation & Wellness</h1>
+            <p class="subtitle">Guided practices for mindfulness, relaxation, and inner peace</p>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="energizing">Energizing</button>
+            <button class="filter-btn" data-filter="relaxing">Relaxing</button>
+            <button class="filter-btn" data-filter="mindfulness">Mindfulness</button>
+            <button class="filter-btn" data-filter="favorites">⭐ Favorites</button>
+        </div>
+
+        <div class="sessions">
+            <!-- Session 1 -->
+            <div class="session-card" data-category="energizing">
+                <button class="favorite-btn" data-session="morning-energy">☆</button>
+                <div class="session-icon" style="background: linear-gradient(135deg, #ffb74d, #ff9800);">
+                    ☀️
+                </div>
+                <div class="session-content">
+                    <h3 class="session-title">Morning Energy Boost</h3>
+                    <div class="session-details">
+                        <span class="session-duration">⏱️ 10 min</span>
+                        <span class="session-level">Beginner</span>
+                    </div>
+                    <p class="session-description">Start your day with gentle movement and positive intentions to energize your body and mind.</p>
+                    <button class="session-btn" data-duration="10">Start Session</button>
+                </div>
+            </div>
+
+            <!-- Session 2 -->
+            <div class="session-card" data-category="relaxing">
+                <button class="favorite-btn" data-session="stress-relief">☆</button>
+                <div class="session-icon" style="background: linear-gradient(135deg, #f48fb1, #f06292);">
+                    💖
+                </div>
+                <div class="session-content">
+                    <h3 class="session-title">Stress Relief Flow</h3>
+                    <div class="session-details">
+                        <span class="session-duration">⏱️ 15 min</span>
+                        <span class="session-level">Beginner</span>
+                    </div>
+                    <p class="session-description">Release tension and find calm through gentle yoga poses and breathing exercises.</p>
+                    <button class="session-btn" data-duration="15">Start Session</button>
+                </div>
+            </div>
+
+            <!-- Session 3 -->
+            <div class="session-card" data-category="mindfulness">
+                <button class="favorite-btn" data-session="focus-clarity">☆</button>
+                <div class="session-icon" style="background: linear-gradient(135deg, #64b5f6, #42a5f5);">
+                    🧠
+                </div>
+                <div class="session-content">
+                    <h3 class="session-title">Focus & Clarity</h3>
+                    <div class="session-details">
+                        <span class="session-duration">⏱️ 12 min</span>
+                        <span class="session-level">Intermediate</span>
+                    </div>
+                    <p class="session-description">Improve concentration and mental clarity through mindfulness meditation techniques.</p>
+                    <button class="session-btn" data-duration="12">Start Session</button>
+                </div>
+            </div>
+
+            <!-- Session 4 -->
+            <div class="session-card" data-category="relaxing">
+                <button class="favorite-btn" data-session="evening-wind">☆</button>
+                <div class="session-icon" style="background: linear-gradient(135deg, #7986cb, #5c6bc0);">
+                    🌙
+                </div>
+                <div class="session-content">
+                    <h3 class="session-title">Evening Wind Down</h3>
+                    <div class="session-details">
+                        <span class="session-duration">⏱️ 20 min</span>
+                        <span class="session-level">Beginner</span>
+                    </div>
+                    <p class="session-description">Gentle stretches and breathing exercises to prepare your body and mind for restful sleep.</p>
+                    <button class="session-btn" data-duration="20">Start Session</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="benefits">
+            <h2>Benefits of Regular Practice</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧠</div>
+                    <h3 class="benefit-title">Mental Clarity</h3>
+                    <p class="benefit-description">Improve focus, reduce mental chatter, and enhance decision-making abilities.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💖</div>
+                    <h3 class="benefit-title">Emotional Balance</h3>
+                    <p class="benefit-description">Develop emotional resilience, reduce stress, and cultivate inner peace.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⭐</div>
+                    <h3 class="benefit-title">Better Sleep</h3>
+                    <p class="benefit-description">Relax your mind and body for deeper, more restorative sleep.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Take a few minutes each day for your mental wellness. Your mind will thank you.</p>
+        </footer>
+    </div>
+
+    <!-- Timer Modal -->
+    <div class="timer-modal" id="timerModal">
+        <div class="timer-content">
+            <h2 id="timerTitle">Meditation Session</h2>
+            <div class="timer-display" id="timerDisplay">10:00</div>
+            <div class="timer-controls">
+                <button class="timer-btn timer-pause" id="pauseBtn">Pause</button>
+                <button class="timer-btn timer-resume" id="resumeBtn" style="display: none;">Resume</button>
+                <button class="timer-btn timer-close" id="closeBtn">End Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+            
+            // Close sidebar when clicking on main content on mobile
+            mainContent.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                }
+            });
+
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const sessionCards = document.querySelectorAll('.session-card');
+            const favoriteButtons = document.querySelectorAll('.favorite-btn');
+            
+            // Load favorites from localStorage
+            let favorites = [];
+            try {
+                favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            } catch (e) {
+                console.error('Error loading favorites:', e);
+                favorites = [];
+            }
+            
+            updateFavoritesDisplay();
+            
+            // Filter functionality
+            function applyFilter(filter) {
+                sessionCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                    } else if (filter === 'favorites') {
+                        const sessionName = card.querySelector('.favorite-btn').getAttribute('data-session');
+                        card.style.display = favorites.includes(sessionName) ? 'block' : 'none';
+                    } else {
+                        card.style.display = card.getAttribute('data-category') === filter ? 'block' : 'none';
+                    }
+                });
+            }
+            
+            // Apply initial filter
+            applyFilter('all');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    applyFilter(filter);
+                });
+            });
+            
+            // Favorite functionality
+            favoriteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent triggering card click
+                    const sessionName = this.getAttribute('data-session');
+                    const index = favorites.indexOf(sessionName);
+                    
+                    if (index > -1) {
+                        favorites.splice(index, 1);
+                        this.classList.remove('active');
+                        this.textContent = '☆';
+                    } else {
+                        favorites.push(sessionName);
+                        this.classList.add('active');
+                        this.textContent = '★';
+                    }
+                    
+                    // Save to localStorage
+                    try {
+                        localStorage.setItem('favorites', JSON.stringify(favorites));
+                    } catch (e) {
+                        console.error('Error saving favorites:', e);
+                    }
+                    
+                    // Update filter if favorites filter is active
+                    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                    if (activeFilter === 'favorites') {
+                        applyFilter('favorites');
+                    }
+                });
+            });
+            
+            function updateFavoritesDisplay() {
+                favoriteButtons.forEach(button => {
+                    const sessionName = button.getAttribute('data-session');
+                    if (favorites.includes(sessionName)) {
+                        button.classList.add('active');
+                        button.textContent = '★';
+                    } else {
+                        button.classList.remove('active');
+                        button.textContent = '☆';
+                    }
+                });
+            }
+            
+            // Timer functionality
+            const timerModal = document.getElementById('timerModal');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const timerTitle = document.getElementById('timerTitle');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const resumeBtn = document.getElementById('resumeBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            
+            let timerInterval = null;
+            let timeLeft = 0;
+            let isPaused = false;
+            
+            const sessionButtons = document.querySelectorAll('.session-btn');
+            sessionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const sessionTitle = this.parentElement.querySelector('.session-title').textContent;
+                    const duration = parseInt(this.getAttribute('data-duration'));
+                    
+                    startTimer(sessionTitle, duration);
+                });
+            });
+            
+            function startTimer(title, minutes) {
+                // Clear any existing timer
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                
+                timeLeft = minutes * 60;
+                timerTitle.textContent = title;
+                timerModal.style.display = 'flex';
+                isPaused = false;
+                pauseBtn.style.display = 'block';
+                resumeBtn.style.display = 'none';
+                
+                updateTimerDisplay();
+                timerInterval = setInterval(updateTimer, 1000);
+            }
+            
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            function updateTimer() {
+                if (isPaused) return;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerDisplay.textContent = "Complete! 🎉";
+                    setTimeout(() => {
+                        timerModal.style.display = 'none';
+                    }, 3000);
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }
+            
+            pauseBtn.addEventListener('click', function() {
+                isPaused = true;
+                pauseBtn.style.display = 'none';
+                resumeBtn.style.display = 'block';
+            });
+            
+            resumeBtn.addEventListener('click', function() {
+                isPaused = false;
+                pauseBtn.style.display = 'block';
+                resumeBtn.style.display = 'none';
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                timerModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            timerModal.addEventListener('click', function(e) {
+                if (e.target === timerModal) {
+                    if (timerInterval) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                    }
+                    timerModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

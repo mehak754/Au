@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Stress Relief Activities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #8B5FBF 0%, #6C8EF5 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-item.active a {
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .aurora-bg {
+            background: linear-gradient(135deg, 
+                rgba(147, 197, 253, 0.1) 0%,
+                rgba(196, 181, 253, 0.1) 25%,
+                rgba(167, 243, 208, 0.1) 50%,
+                rgba(252, 211, 77, 0.1) 75%,
+                rgba(251, 207, 232, 0.1) 100%);
+        }
+
+        /* Breathing App Styles */
+        .breathing-container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .techniques-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .technique-box {
+            background: #f9f7ff;
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            border: 2px solid #e6e1f7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .technique-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 95, 191, 0.1);
+        }
+
+        .technique-box.active {
+            border-color: #8B5FBF;
+            background: #f0ebff;
+        }
+
+        .technique-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #8B5FBF;
+        }
+
+        .technique-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #6C8EF5;
+            font-weight: bold;
+        }
+
+        .technique-pattern {
+            font-size: 1.1rem;
+            color: #8B5FBF;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .technique-desc {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #666;
+        }
+
+        .technique-info {
+            background: #f9f7ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #8B5FBF;
+        }
+
+        .breathing-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .circle-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+        }
+
+        .breathing-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #8B5FBF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            /* Added key CSS properties for transition */
+            transition: all 0.5s ease-in-out; 
+            box-shadow: 0 0 30px rgba(139, 95, 191, 0.5);
+            transform: scale(0.7);
+        }
+
+        .phase-info {
+            margin-top: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            height: 40px;
+            color: #6C8EF5;
+        }
+
+        .counters {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .counter {
+            background: #f0ebff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            min-width: 120px;
+            border: 1px solid #e6e1f7;
+        }
+
+        .counter-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            color: #8B5FBF;
+        }
+
+        .counter-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6C8EF5;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .breathing-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        #startBtn {
+            background: #8B5FBF;
+            color: white;
+        }
+
+        #startBtn:hover {
+            background: #7a4da8;
+            transform: translateY(-2px);
+        }
+
+        #startBtn.pause {
+            background: #6C8EF5;
+        }
+
+        #startBtn.pause:hover {
+            background: #5a7de3;
+        }
+
+        #resetBtn {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        #resetBtn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .breathing-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .instructions {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f9f7ff;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #555;
+            border-left: 3px solid #6C8EF5;
+        }
+
+        @media (max-width: 768px) {
+            .techniques-container {
+                flex-direction: column;
+            }
+            
+            .breathing-container {
+                padding: 20px;
+            }
+            
+            .circle-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .counters {
+                gap: 20px;
+            }
+            
+            .counter {
+                min-width: 100px;
+                padding: 10px 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .breathing-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-50/50 via-teal-50/50 to-blue-50/50">
+    <div class="min-h-screen w-full relative">
+        <div class="min-h-screen flex w-full">
+            <div class="sidebar hidden md:flex"> 
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="logo-text">Aura</div>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="fend.html">
+                            <i class="fas fa-home nav-icon"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="abhiay.html">
+                            <i class="fas fa-robot nav-icon"></i>
+                            <span>Abhiay</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="emotion-mirror.html">
+                            <i class="fas fa-smile nav-icon"></i>
+                            <span>Emotion Mirror</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="stress-relief.html">
+                            <i class="fas fa-spa nav-icon"></i>
+                            <span>Stress Relief</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="meditation-yoga.html">
+                            <i class="fas fa-leaf nav-icon"></i>
+                            <span>Meditation & Yoga</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div>Student</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Your wellness journey</div>
+                    </div>
+                </div>
+            </div>
+
+            <main class="flex-1 flex flex-col aurora-bg">
+                <header class="bg-white/80 backdrop-blur-md border-b border-purple-100/50 px-6 py-4 md:hidden sticky top-0 z-10">
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-4 h-4 text-white">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                                </svg>
+                            </div>
+                            <h1 class="text-lg font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">Aura</h1>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="flex-1 overflow-auto p-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <div class="flex justify-center mb-6">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-xl">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity w-8 h-8 text-white">
+                                        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h1 class="text-4xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">Breathing Exercises</h1>
+                            <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">Guided breathing techniques to calm your mind and reduce anxiety</p>
+                        </div>
+                        
+                        <div class="breathing-container glass-effect">
+                            <div class="techniques-container">
+                                <div class="technique-box active" data-technique="box">
+                                    <div class="technique-icon">□</div>
+                                    <div class="technique-name">Box Breathing</div>
+                                    <div class="technique-pattern">4-4-4-4</div>
+                                    <div class="technique-desc">Inhale, hold, exhale, hold - each for 4 seconds. Perfect for stress reduction.</div>
+                                </div>
+                                <div class="technique-box" data-technique="4-7-8">
+                                    <div class="technique-icon">🌙</div>
+                                    <div class="technique-name">4-7-8 Breathing</div>
+                                    <div class="technique-pattern">4-7-8</div>
+                                    <div class="technique-desc">Inhale for 4, hold for 7, exhale for 8 seconds. Promotes relaxation and sleep.</div>
+                                </div>
+                                <div class="technique-box" data-technique="4-5-7">
+                                    <div class="technique-icon">🌿</div>
+                                    <div class="technique-name">4-5-7 Breathing</div>
+                                    <div class="technique-pattern">4-5-7</div>
+                                    <div class="technique-desc">Inhale for 4, hold for 5, exhale for 7 seconds. Calms the nervous system.</div>
+                                </div>
+                                <div class="technique-box" data-technique="diaphragmatic">
+                                    <div class="technique-icon">🌊</div>
+                                    <div class="technique-name">Diaphragmatic</div>
+                                    <div class="technique-pattern">5-6</div>
+                                    <div class="technique-desc">Deep breathing focusing on diaphragm. Excellent for anxiety relief.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="technique-info">
+                                <h2 id="techniqueTitle" class="text-xl font-bold text-purple-600 mb-2">Box Breathing Technique</h2>
+                                <p id="techniqueDescription" class="text-gray-600">
+                                    Inhale for 4 seconds, hold for 4 seconds, exhale for 4 seconds, hold for 4 seconds. 
+                                    Perfect for stress reduction and improving focus. This technique is used by Navy SEALs to remain calm in high-stress situations.
+                                </p>
+                            </div>
+                            
+                            <div class="breathing-display">
+                                <div class="circle-container">
+                                    <div id="breathingCircle" class="breathing-circle">Ready</div>
+                                </div>
+                                
+                                <div id="breathingPhase" class="phase-info">Click Start to begin</div>
+                                
+                                <div class="counters">
+                                    <div class="counter">
+                                        <div class="counter-label">Time Remaining</div>
+                                        <div id="breathingCount" class="counter-value">0</div>
+                                    </div>
+                                    <div class="counter">
+                                        <div class="counter-label">Cycle</div>
+                                        <div id="cycleCount" class="counter-value">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="controls">
+                                <button id="startBtn" class="breathing-btn">Start</button>
+                                <button id="resetBtn" class="breathing-btn" disabled>Reset</button>
+                            </div>
+                            
+                            <div class="instructions">
+                                <p><strong>Instructions:</strong> Select a breathing technique, then click Start. Follow the visual cues and instructions. 
+                                The circle will expand when you should inhale and contract when you should exhale. Practice regularly for best results.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12">
+                            <div class="rounded-lg border bg-card text-card-foreground glass-effect border-emerald-100/50 shadow-lg">
+                                <div class="p-8">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Tips for Maximum Benefit</h3>
+                                    <div class="grid md:grid-cols-3 gap-6">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-6 h-6 text-emerald-600">
+                                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                                                </svg>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800 mb-2">Be Patient</h4>
+                                            <p class="text-sm text-gray-600">These techniques improve with practice. Don't worry if they feel awkward at first.</p>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain w-6 h-6 text-teal-600">
+                                                    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path>
+                                                    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path>
+                                                    <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
+                                                    <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path>
+                                                    <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                                                    <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                                                    <path d="M19.938 10.5a4 4 0 0 1 .585.396"></path>
+                                                    <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                                                    <path d="M19.967 17.484A4 4 0 0 1 18 18"></path>
+                                                </svg>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800 mb-2">Stay Consistent</h4>
+                                            <p class="text-sm text-gray-600">Regular practice, even for just a few minutes daily, builds resilience.</p>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity w-6 h-6 text-blue-600">
+                                                    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                                                </svg>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800 mb-2">Find Your Favorites</h4>
+                                            <p class="text-sm text-gray-600">Try different activities to discover what works best for you.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const breathingCircle = document.getElementById('breathingCircle');
+            const breathingPhase = document.getElementById('breathingPhase');
+            const breathingCount = document.getElementById('breathingCount');
+            const cycleCount = document.getElementById('cycleCount');
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const techniqueBoxes = document.querySelectorAll('.technique-box');
+            const techniqueTitle = document.getElementById('techniqueTitle');
+            const techniqueDescription = document.getElementById('techniqueDescription');
+
+            // Breathing techniques data
+            const techniques = {
+                box: {
+                    name: "Box Breathing",
+                    title: "Box Breathing Technique",
+                    description: "Inhale for 4 seconds, hold for 4 seconds, exhale for 4 seconds, hold for 4 seconds. Perfect for stress reduction and improving focus. This technique is used by Navy SEALs to remain calm in high-stress situations.",
+                    phases: [
+                        { name: "Inhale", duration: 4000, color: "#8B5FBF", instruction: "Breathe in slowly through your nose", scale: 1.0 },
+                        { name: "Hold", duration: 4000, color: "#6C8EF5", instruction: "Hold your breath", scale: 1.0 },
+                        { name: "Exhale", duration: 4000, color: "#A78BFA", instruction: "Breathe out slowly through your mouth", scale: 0.7 },
+                        { name: "Hold", duration: 4000, color: "#C4B5FD", instruction: "Hold your breath", scale: 0.7 }
+                    ]
+                },
+                '4-7-8': {
+                    name: "4-7-8 Breathing",
+                    title: "4-7-8 Relaxing Breath",
+                    description: "Inhale for 4 seconds, hold for 7 seconds, exhale for 8 seconds. Promotes relaxation and can help with sleep. This technique is based on an ancient yogic practice called pranayama.",
+                    phases: [
+                        { name: "Inhale", duration: 4000, color: "#8B5FBF", instruction: "Breathe in quietly through your nose", scale: 1.0 },
+                        { name: "Hold", duration: 7000, color: "#6C8EF5", instruction: "Hold your breath", scale: 1.0 },
+                        { name: "Exhale", duration: 8000, color: "#A78BFA", instruction: "Exhale completely through your mouth", scale: 0.7 }
+                    ]
+                },
+                '4-5-7': {
+                    name: "4-5-7 Breathing",
+                    title: "4-5-7 Calming Breath",
+                    description: "Inhale for 4 seconds, hold for 5 seconds, exhale for 7 seconds. This pattern helps calm the nervous system and reduce anxiety. It's particularly effective before stressful events.",
+                    phases: [
+                        { name: "Inhale", duration: 4000, color: "#8B5FBF", instruction: "Breathe in deeply", scale: 1.0 },
+                        { name: "Hold", duration: 5000, color: "#6C8EF5", instruction: "Hold your breath", scale: 1.0 },
+                        { name: "Exhale", duration: 7000, color: "#A78BFA", instruction: "Exhale slowly and completely", scale: 0.7 }
+                    ]
+                },
+                diaphragmatic: {
+                    name: "Diaphragmatic Breathing",
+                    title: "Diaphragmatic Breathing",
+                    description: "Slow, deep breathing focusing on diaphragm expansion. Excellent for anxiety relief and improving lung capacity. Place one hand on your chest and the other on your belly to ensure proper technique.",
+                    phases: [
+                        { name: "Inhale", duration: 5000, color: "#8B5FBF", instruction: "Breathe in deeply through your nose", scale: 1.0 },
+                        { name: "Exhale", duration: 6000, color: "#6C8EF5", instruction: "Breathe out slowly through pursed lips", scale: 0.7 }
+                    ]
+                }
+            };
+
+            // App state
+            let currentTechnique = 'box';
+            let isRunning = false;
+            let currentPhase = 0;
+            let currentCycle = 0;
+            let animationInterval;
+            let countdownInterval;
+
+            // Initialize the app
+            function init() {
+                updateTechniqueDisplay();
+                resetExercise();
+                
+                // Technique selection event listeners
+                techniqueBoxes.forEach(box => {
+                    box.addEventListener('click', function() {
+                        if (isRunning) return;
+                        
+                        techniqueBoxes.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        currentTechnique = this.dataset.technique;
+                        updateTechniqueDisplay();
+                        resetExercise();
+                    });
+                });
+
+                // Start/Pause button
+                startBtn.addEventListener('click', function() {
+                    if (!isRunning) {
+                        startExercise();
+                    } else {
+                        pauseExercise();
+                    }
+                });
+
+                // Reset button
+                resetBtn.addEventListener('click', function() {
+                    resetExercise();
+                });
+            }
+
+            // Update technique display
+            function updateTechniqueDisplay() {
+                const technique = techniques[currentTechnique];
+                techniqueTitle.textContent = technique.title;
+                techniqueDescription.textContent = technique.description;
+            }
+
+            // Start the exercise
+            function startExercise() {
+                isRunning = true;
+                startBtn.textContent = 'Pause';
+                startBtn.classList.add('pause');
+                resetBtn.disabled = false;
+                
+                if (currentPhase === 0 && currentCycle === 0) {
+                    currentCycle = 1;
+                    cycleCount.textContent = currentCycle;
+                }
+                
+                // Clear any previous intervals just in case
+                clearInterval(animationInterval);
+                clearInterval(countdownInterval);
+                
+                animateBreathing();
+            }
+
+            // Pause the exercise
+            function pauseExercise() {
+                isRunning = false;
+                startBtn.textContent = 'Resume';
+                startBtn.classList.remove('pause');
+                
+                clearInterval(animationInterval);
+                clearInterval(countdownInterval);
+            }
+
+            // Reset the exercise
+            function resetExercise() {
+                isRunning = false;
+                startBtn.textContent = 'Start';
+                startBtn.classList.remove('pause');
+                resetBtn.disabled = true;
+                
+                clearInterval(animationInterval);
+                clearInterval(countdownInterval);
+                
+                currentPhase = 0;
+                currentCycle = 0;
+                
+                // Get the first phase's style for the ready state
+                const initialPhase = techniques[currentTechnique].phases[0];
+
+                breathingCircle.textContent = 'Ready';
+                breathingCircle.style.transform = `scale(0.7)`; // Default small size
+                breathingCircle.style.backgroundColor = initialPhase.color;
+                breathingCircle.style.boxShadow = `0 0 30px ${initialPhase.color}80`;
+                
+                breathingPhase.textContent = 'Click Start to begin';
+                breathingCount.textContent = '0';
+                cycleCount.textContent = '0';
+            }
+
+            // Move to the next phase in the cycle
+            function nextPhase() {
+                const technique = techniques[currentTechnique];
+                currentPhase = (currentPhase + 1) % technique.phases.length;
+
+                if (currentPhase === 0) {
+                    currentCycle++;
+                    cycleCount.textContent = currentCycle;
+                }
+
+                // Start the next phase animation
+                if (isRunning) {
+                    animateBreathing();
+                }
+            }
+
+            // Main animation and countdown logic
+            function animateBreathing() {
+                const technique = techniques[currentTechnique];
+                const phase = technique.phases[currentPhase];
+                const durationSeconds = phase.duration / 1000;
+                let currentCount = durationSeconds;
+
+                // 1. Update UI for the new phase
+                breathingPhase.textContent = `${phase.instruction}`;
+                breathingCircle.textContent = phase.name;
+                
+                // Apply visual change (animation)
+                breathingCircle.style.transitionDuration = `${durationSeconds}s`;
+                breathingCircle.style.transform = `scale(${phase.scale})`;
+                breathingCircle.style.backgroundColor = phase.color;
+                breathingCircle.style.boxShadow = `0 0 30px ${phase.color}80`;
+                
+                // 2. Start the countdown
+                breathingCount.textContent = currentCount;
+                
+                clearInterval(countdownInterval); // Clear any existing countdown
+                countdownInterval = setInterval(() => {
+                    currentCount--;
+                    if (currentCount >= 0) {
+                        breathingCount.textContent = currentCount;
+                    }
+                    
+                    if (currentCount < 0) {
+                        clearInterval(countdownInterval);
+                    }
+                }, 1000);
+                
+                // 3. Set a timeout for the next phase
+                clearInterval(animationInterval); // Clear any existing animation timeout
+                animationInterval = setTimeout(nextPhase, phase.duration);
+            }
+
+            // Run initialization
+            init();
+        });
+    </script>
+</body>
+</html>

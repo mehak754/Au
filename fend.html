@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#667eea">
+  <meta name="description" content="Aura is your personalized mental wellness companion, designed to support high school students. Find a listening ear with Abhiay, your AI chatbot, explore your emotions with the Adaptive Emotion Mirror, engage in stress-relief activities, and access guided meditation and yoga to foster a healthier mind.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Aura">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  
+  <title>Aura - Mental Wellness Companion</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'aura-purple': '#8B5FBF',
+            'aura-blue': '#6C8EF5',
+            'aura-teal': '#4FD1C5',
+            'aura-pink': '#F687B3',
+            'aura-orange': '#F6AD55',
+            'aura-green': '#68D391',
+            'aura-indigo': '#7E6BF2',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com">
+  <meta property="og:title" content="Aura">
+  <meta property="og:description" content="Aura is your personalized mental wellness companion, designed to support high school students. Find a listening ear with Abhiay, your AI chatbot, explore your emotions with the Adaptive Emotion Mirror, engage in stress-relief activities, and access guided meditation and yoga to foster a healthier mind.">
+  <meta property="og:image" content="/assets/logo.png">
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yourdomain.com">
+  <meta name="twitter:title" content="Aura">
+  <meta name="twitter:description" content="Aura is your personalized mental wellness companion, designed to support high school students. Find a listening ear with Abhiay, your AI chatbot, explore your emotions with the Adaptive Emotion Mirror, engage in stress-relief activities, and access guided meditation and yoga to foster a healthier mind.">
+  <meta name="twitter:image" content="/assets/logo.png">
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --calm-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      --zen-gradient: linear-gradient(135deg, #e0c3fc 0%, #9bb5ff 100%);
+      --aura-gradient: linear-gradient(135deg, #8B5FBF 0%, #6C8EF5 25%, #4FD1C5 50%, #F687B3 75%, #F6AD55 100%);
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .aurora-bg {
+      background: linear-gradient(135deg, 
+        rgba(139, 95, 191, 0.08) 0%,
+        rgba(108, 142, 245, 0.08) 25%,
+        rgba(79, 209, 197, 0.08) 50%,
+        rgba(246, 135, 179, 0.08) 75%,
+        rgba(246, 173, 85, 0.08) 100%);
+      min-height: 100vh;
+    }
+    
+    .feature-card {
+      transition: all 0.3s ease;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--aura-gradient);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .gradient-text {
+      background: var(--aura-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .animated-bg {
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+    
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    
+    .sidebar-gradient {
+      background: linear-gradient(180deg, #8B5FBF 0%, #6C8EF5 100%);
+    }
+    
+    .floating-element {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <noscript>
+    You need to enable JavaScript to run this app.
+  </noscript>
+  
+  <!-- Animated Background Elements -->
+  <div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-aura-purple/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-aura-blue/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-aura-teal/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div id="root">
+    <!-- Main App Content -->
+    <div class="min-h-screen w-full relative">
+      <div class="flex flex-col w-full h-full" id="app-demo">
+        <div class="w-full min-h-full overflow-auto">
+          <div id="component-preview-container">
+            <div class="group/sidebar-wrapper flex min-h-svh w-full">
+              <div class="min-h-screen flex w-full">
+                  
+                <!-- Sidebar -->
+                <div class="group peer hidden text-sidebar-foreground md:block" data-state="expanded" data-collapsible="" data-variant="sidebar" data-side="left">
+                  <div class="fixed inset-y-0 z-10 hidden h-svh w-64 transition-[left,right,width] duration-200 ease-linear md:flex left-0 sidebar-gradient text-white shadow-xl">
+                    <div data-sidebar="sidebar" class="flex h-full w-full flex-col">
+                      
+                      <!-- Sidebar Header -->
+                      <div data-sidebar="header" class="flex flex-col gap-2 p-6">
+                        <div class="flex items-center gap-3">
+                          <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-6 h-6 text-white">
+                              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                          </div>
+                          <div>
+                            <h2 class="text-xl font-bold text-white">Aura</h2>
+                            <p class="text-xs text-white/80 font-medium">Mental Wellness Companion</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Sidebar Content -->
+                      <div data-sidebar="content" class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto p-4">
+                        <div data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+                          <div data-sidebar="group-content" class="w-full text-sm">
+                            <ul data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-2 space-y-2">
+                              <li data-sidebar="menu-item" class="group/menu-item relative">
+                                <a class="flex w-full items-center gap-2 overflow-hidden rounded-xl mb-1 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-sm shadow-sm flex items-center gap-4 px-4 py-3 transition-all duration-300" data-sidebar="menu-button" data-size="default" data-active="false" href="fend.html">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-5 h-5 text-white">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                                  </svg>
+                                  <span class="font-medium text-white">Home</span>
+                                </a>
+                              </li>
+                              
+                              <li data-sidebar="menu-item" class="group/menu-item relative">
+                                <a class="flex w-full items-center gap-2 overflow-hidden rounded-xl mb-1 h-12 bg-white/5 hover:bg-white/15 backdrop-blur-sm flex items-center gap-4 px-4 py-3 transition-all duration-300" data-sidebar="menu-button" data-size="default" data-active="false" href="abhiay.html">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle w-5 h-5 text-white">
+                                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                                  </svg>
+                                  <span class="font-medium text-white">Chat with Abhiay</span>
+                                </a>
+                              </li>
+                              
+                              <li data-sidebar="menu-item" class="group/menu-item relative">
+                                <a class="flex w-full items-center gap-2 overflow-hidden rounded-xl mb-1 h-12 bg-white/5 hover:bg-white/15 backdrop-blur-sm flex items-center gap-4 px-4 py-3 transition-all duration-300" data-sidebar="menu-button" data-size="default" data-active="false" href="emotion-mirror.html">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles w-5 h-5 text-white">
+                                    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+                                    <path d="M20 3v4"></path>
+                                    <path d="M22 5h-4"></path>
+                                    <path d="M4 17v2"></path>
+                                    <path d="M5 18H3"></path>
+                                  </svg>
+                                  <span class="font-medium text-white">Emotion Mirror</span>
+                                </a>
+                              </li>
+                              
+                              <li data-sidebar="menu-item" class="group/menu-item relative">
+                                <a class="flex w-full items-center gap-2 overflow-hidden rounded-xl mb-1 h-12 bg-white/5 hover:bg-white/15 backdrop-blur-sm flex items-center gap-4 px-4 py-3 transition-all duration-300" data-sidebar="menu-button" data-size="default" data-active="false" href="/Activities">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity w-5 h-5 text-white">
+                                    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                                  </svg>
+                                  <span class="font-medium text-white">Stress Relief</span>
+                                </a>
+                              </li>
+                              
+                              <li data-sidebar="menu-item" class="group/menu-item relative">
+                                <a class="flex w-full items-center gap-2 overflow-hidden rounded-xl mb-1 h-12 bg-white/5 hover:bg-white/15 backdrop-blur-sm flex items-center gap-4 px-4 py-3 transition-all duration-300" data-sidebar="menu-button" data-size="default" data-active="false" href="meditation-yoga.html">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf w-5 h-5 text-white">
+                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                                  </svg>
+                                  <span class="font-medium text-white">Meditation & Yoga</span>
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Sidebar Footer -->
+                      <div data-sidebar="footer" class="flex flex-col gap-2 p-6 mt-auto">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/10 backdrop-blur-sm">
+                          <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user w-5 h-5 text-white">
+                              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                              <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <p class="font-medium text-white text-sm">Student</p>
+                            <p class="text-xs text-white/80">Your wellness journey</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                  
+                <!-- Main Content Area -->
+                <main class="flex-1 flex flex-col aurora-bg md:ml-64">
+                  <!-- Mobile Header -->
+                  <header class="bg-white/80 backdrop-blur-md border-b border-purple-100/50 px-6 py-4 md:hidden sticky top-0 z-10">
+                    <div class="flex items-center gap-4">
+                      <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4">
+                          <line x1="4" x2="20" y1="12" y2="12"></line>
+                          <line x1="4" x2="20" y1="6" y2="6"></line>
+                          <line x1="4" x2="20" y1="18" y2="18"></line>
+                        </svg>
+                        Menu
+                      </button>
+                      <h1 class="text-lg font-bold gradient-text">Aura</h1>
+                    </div>
+                  </header>
+                  
+                  <!-- Main Content -->
+                  <div class="flex-1 p-6 flex items-center justify-center">
+                    <div class="max-w-6xl w-full mx-auto">
+                      <!-- Welcome Section -->
+                      <div class="text-center mb-16">
+                        <div class="floating-element inline-block mb-6">
+                          <div class="w-24 h-24 mx-auto bg-gradient-to-br from-aura-purple to-aura-blue rounded-3xl flex items-center justify-center shadow-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart text-white">
+                              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                          </div>
+                        </div>
+                        <h1 class="text-5xl font-bold gradient-text mb-6">Welcome to Aura</h1>
+                        <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">Your personalized mental wellness companion designed to support high school students on their journey to emotional well-being. Discover tools and resources to help you thrive.</p>
+                      </div>
+                      
+                      <!-- Feature Cards -->
+                      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-8 mb-16">
+                        <!-- Chat with Abhiay Card -->
+                        <div class="feature-card bg-white p-8 shadow-lg">
+                          <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-aura-blue to-aura-purple rounded-2xl flex items-center justify-center shadow-lg">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle text-white">
+                                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                              </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Chat with Abhiay</h3>
+                          </div>
+                          <p class="text-gray-600 mb-6 text-lg leading-relaxed">Have meaningful conversations with our AI companion who's here to listen, understand, and provide support whenever you need it.</p>
+                          <a href="abhiay.html" class="inline-flex items-center gap-3 text-aura-blue font-semibold hover:text-aura-purple transition-colors text-lg">
+                            Start Chatting
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                              <path d="M5 12h14"></path>
+                              <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                          </a>
+                        </div>
+                        
+                        <!-- Emotion Mirror Card -->
+                        <div class="feature-card bg-white p-8 shadow-lg">
+                          <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-aura-indigo to-aura-pink rounded-2xl flex items-center justify-center shadow-lg">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles text-white">
+                                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+                                <path d="M20 3v4"></path>
+                                <path d="M22 5h-4"></path>
+                                <path d="M4 17v2"></path>
+                                <path d="M5 18H3"></path>
+                              </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Emotion Mirror</h3>
+                          </div>
+                          <p class="text-gray-600 mb-6 text-lg leading-relaxed">Explore and understand your emotions with our adaptive mirror that helps you reflect on your feelings and track your emotional journey.</p>
+                          <a href="emotion-mirror.html" class="inline-flex items-center gap-3 text-aura-indigo font-semibold hover:text-aura-pink transition-colors text-lg">
+                            Explore Emotions
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                              <path d="M5 12h14"></path>
+                              <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                          </a>
+                        </div>
+                        
+                        <!-- Stress Relief Card -->
+                        <div class="feature-card bg-white p-8 shadow-lg">
+                          <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-aura-green to-aura-teal rounded-2xl flex items-center justify-center shadow-lg">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity text-white">
+                                <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                              </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Stress Relief</h3>
+                          </div>
+                          <p class="text-gray-600 mb-6 text-lg leading-relaxed">Engage in activities designed to help you relax, reduce stress, and improve your mental well-being with guided exercises.</p>
+                          <a href="stress-relief.html" class="inline-flex items-center gap-3 text-aura-green font-semibold hover:text-aura-teal transition-colors text-lg">
+                            Find Activities
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                              <path d="M5 12h14"></path>
+                              <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                          </a>
+                        </div>
+                        
+                        <!-- Meditation & Yoga Card -->
+                        <div class="feature-card bg-white p-8 shadow-lg">
+                          <div class="flex items-center gap-6 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-aura-teal to-aura-green rounded-2xl flex items-center justify-center shadow-lg">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf text-white">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                              </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Meditation & Yoga</h3>
+                          </div>
+                          <p class="text-gray-600 mb-6 text-lg leading-relaxed">Access guided meditation and yoga sessions to foster mindfulness and a healthier mind-body connection.</p>
+                          <a href="meditation-yoga.html" class="inline-flex items-center gap-3 text-aura-teal font-semibold hover:text-aura-green transition-colors text-lg">
+                            Start Practicing
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                              <path d="M5 12h14"></path>
+                              <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                      
+                      <!-- Quote Section -->
+                      <div class="text-center py-12 px-4 bg-white/50 backdrop-blur-sm rounded-3xl shadow-lg max-w-4xl mx-auto">
+                        <blockquote class="text-2xl text-gray-700 italic font-light leading-relaxed mb-6">
+                          "Taking care of your mental health is an act of self-love. Remember, you're not alone on this journey."
+                        </blockquote>
+                        <div class="flex justify-center">
+                          <div class="w-24 h-1 bg-gradient-to-r from-aura-purple to-aura-blue rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-aura-purple to-aura-blue text-white py-12 mt-auto">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center gap-3 mb-6 md:mb-0">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart text-white">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </div>
+          <span class="font-bold text-xl">Aura</span>
+        </div>
+        <div class="text-center md:text-right">
+          <p class="text-white/90 text-lg">Mental Wellness Companion for High School Students</p>
+          <p class="mt-2 text-white/70">© 2024 Aura. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Emergency Resources Modal (Hidden by default) -->
+  <div id="emergency-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle text-white">
+                      <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800">Emergency Resources</h3>
+      </div>
+      <p class="text-gray-600 mb-4">If you're in crisis or need immediate help, please contact these resources:</p>
+      <div class="space-y-3">
+        <div class="bg-red-50 p-3 rounded-lg">
+          <p class="font-medium text-red-800">National Suicide Prevention Lifeline</p>
+          <p class="text-red-600">988 or 1-800-273-8255</p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <p class="font-medium text-blue-800">Crisis Text Line</p>
+          <p class="text-blue-600">Text HOME to 741741</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-lg">
+          <p class="font-medium text-green-800">Emergency Services</p>
+          <p class="text-green-600">911</p>
+        </div>
+      </div>
+      <div class="mt-6 flex gap-3">
+        <button onclick="closeEmergencyModal()" class="flex-1 bg-gray-100 text-gray-800 py-2 px-4 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+          Close
+        </button>
+        <a href="tel:988" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg font-medium text-center hover:bg-red-600 transition-colors">
+          Call 988
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Button -->
+  <button onclick="openEmergencyModal()" class="fixed bottom-20 right-4 z-30 w-14 h-14 bg-gradient-to-br from-red-500 to-pink-500 rounded-full shadow-lg flex items-center justify-center hover:from-red-600 hover:to-pink-600 transition-all duration-300 md:bottom-6 md:right-6 floating-element">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle text-white">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+      <path d="M12 9v4"></path>
+      <path d="M12 17h.01"></path>
+    </svg>
+  </button>
+
+  <!-- Mobile Navigation (Bottom Bar) -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-purple-100/50 z-20">
+    <div class="flex justify-around items-center py-3">
+      <a href="/Home" class="flex flex-col items-center text-aura-purple">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+        </svg>
+        <span class="text-xs mt-1">Home</span>
+      </a>
+      <a href="abhiay.html" class="flex flex-col items-center text-gray-600 hover:text-aura-blue transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
+        <span class="text-xs mt-1">Chat</span>
+      </a>
+      <a href="emotion-mirror.html" class="flex flex-col items-center text-gray-600 hover:text-aura-indigo transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+          <path d="M20 3v4"></path>
+          <path d="M22 5h-4"></path>
+          <path d="M4 17v2"></path>
+          <path d="M5 18H3"></path>
+        </svg>
+        <span class="text-xs mt-1">Emotions</span>
+      </a>
+      <a href="stress-relief.html" class="flex flex-col items-center text-gray-600 hover:text-aura-green transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity">
+          <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+        </svg>
+        <span class="text-xs mt-1">Stress Relief</span>
+      </a>
+      <a href="meditation-yoga.html" class="flex flex-col items-center text-gray-600 hover:text-aura-teal transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+        </svg>
+        <span class="text-xs mt-1">Wellness</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Daily Affirmation Modal -->
+  <div id="affirmation-modal" class="fixed inset-0 z-40 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl p-8 max-w-md mx-4 shadow-2xl text-center">
+      <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-aura-purple to-aura-pink rounded-full flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles text-white">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+        </svg>
+      </div>
+      <h3 class="text-2xl font-bold gradient-text mb-4">Daily Affirmation</h3>
+      <p class="text-gray-700 text-lg mb-6" id="affirmation-text">You are capable, you are strong, and you are worthy of happiness and peace.</p>
+      <button onclick="closeAffirmationModal()" class="bg-gradient-to-r from-aura-purple to-aura-blue text-white py-3 px-6 rounded-full font-semibold hover:from-aura-purple/90 hover:to-aura-blue/90 transition-all duration-300">
+        Thank you!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Emergency modal functions
+    function openEmergencyModal() {
+      document.getElementById('emergency-modal').classList.remove('hidden');
+    }
+
+    function closeEmergencyModal() {
+      document.getElementById('emergency-modal').classList.add('hidden');
+    }
+
+    // Affirmation modal functions
+    function openAffirmationModal() {
+      const affirmations = [
+        "You are capable, you are strong, and you are worthy of happiness and peace.",
+        "Your feelings are valid, and it's okay to not be okay sometimes.",
+        "Every small step you take towards self-care is a victory worth celebrating.",
+        "You have survived 100% of your bad days so far. You're doing great.",
+        "It's okay to ask for help. Strength comes in knowing when you need support.",
+        "Your mental health is more important than any assignment, test, or expectation.",
+        "You are not alone in this journey. There are people who care about you.",
+        "Progress isn't always linear. Be gentle with yourself on difficult days.",
+        "Your worth isn't measured by productivity. You are valuable just as you are.",
+        "Taking time for yourself is not selfish—it's essential for your well-being."
+      ];
+      
+      const randomAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
+      document.getElementById('affirmation-text').textContent = randomAffirmation;
+      document.getElementById('affirmation-modal').classList.remove('hidden');
+    }
+
+    function closeAffirmationModal() {
+      document.getElementById('affirmation-modal').classList.add('hidden');
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('emergency-modal').addEventListener('click', function(e) {
+      if (e.target.id === 'emergency-modal') {
+        closeEmergencyModal();
+      }
+    });
+
+    document.getElementById('affirmation-modal').addEventListener('click', function(e) {
+      if (e.target.id === 'affirmation-modal') {
+        closeAffirmationModal();
+      }
+    });
+
+    // Mobile menu toggle functionality
+    function toggleMobileMenu() {
+      const sidebar = document.querySelector('[data-sidebar="sidebar"]');
+      sidebar.classList.toggle('hidden');
+    }
+
+    // Add padding to main content for mobile bottom navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.innerWidth < 768) {
+        const mainContent = document.querySelector('main');
+        mainContent.style.paddingBottom = '80px';
+      }
+      
+      // Show daily affirmation after 3 seconds
+      setTimeout(openAffirmationModal, 3000);
+    });
+
+    // Add floating animation to feature cards on scroll
+    window.addEventListener('scroll', function() {
+      const featureCards = document.querySelectorAll('.feature-card');
+      featureCards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (cardTop < windowHeight - 100) {
+          card.style.transform = 'translateY(-5px)';
+        } else {
+          card.style.transform = 'translateY(0)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

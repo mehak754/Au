@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhiay - Your Mental Wellness Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #8B5FBF 0%, #6C8EF5 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-item.active a {
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6C8EF5 0%, #8B5FBF 100%);
+            color: white;
+            padding: 25px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        .chat-container {
+            flex: 1;
+            background-color: white;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6C8EF5 0%, #8B5FBF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .chat-info h2 {
+            font-size: 22px;
+            color: #333;
+        }
+        
+        .chat-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .message.bot {
+            align-self: flex-start;
+            background-color: #f0f4ff;
+            border-top-left-radius: 5px;
+            color: #333;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #6C8EF5 0%, #8B5FBF 100%);
+            color: white;
+            border-top-right-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            background-color: #f9fafb;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        .chat-input input:focus {
+            border-color: #6C8EF5;
+        }
+        
+        .send-button {
+            background: linear-gradient(135deg, #6C8EF5 0%, #8B5FBF 100%);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-left: 15px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .welcome-message h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .typing-dots {
+            display: flex;
+            margin-left: 10px;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background-color: #6C8EF5;
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-top: 15px;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                margin-bottom: 0;
+                margin-right: 10px;
+            }
+            
+            .user-profile {
+                display: none;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="logo-text">Aura</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="fend.html">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="abhiay.html">
+                        <i class="fas fa-robot nav-icon"></i>
+                        <span>Abhiay</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="emotion-mirror.html">
+                        <i class="fas fa-smile nav-icon"></i>
+                        <span>Emotion Mirror</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="stress-relief.html">
+                        <i class="fas fa-spa nav-icon"></i>
+                        <span>Stress Relief</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="meditation-yoga.html">
+                        <i class="fas fa-leaf nav-icon"></i>
+                        <span>Meditation & Yoga</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div>Student</div>
+                    <div style="font-size: 12px; opacity: 0.8;">Your wellness journey</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header with Abhiay title -->
+            <div class="header">
+                <h1>Abhiay</h1>
+                <p>Your AI mental wellness companion is here to listen and support you</p>
+            </div>
+            
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-info">
+                        <h2>Abhiay</h2>
+                        <p>Online - Ready to chat</p>
+                    </div>
+                </div>
+                
+                <div class="chat-messages">
+                    <div class="welcome-message">
+                        <h3>Welcome to your chat with Abhiay!</h3>
+                        <p>I'm here to listen, support, and help you with your mental wellness journey.</p>
+                        <p>How are you feeling today?</p>
+                    </div>
+                    
+                    <div class="message bot">
+                        <p>Hello! I'm Abhiay, your mental wellness companion. How can I support you today?</p>
+                        <div class="message-time">2:30 PM</div>
+                    </div>
+                    
+                    <div class="message user">
+                        <p>Hi Abhiay, I've been feeling a bit stressed with school lately.</p>
+                        <div class="message-time">2:32 PM</div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <p>I understand. School can be challenging. Would you like to talk about what's specifically causing you stress?</p>
+                        <div class="message-time">2:33 PM</div>
+                    </div>
+                    
+                    <div class="typing-indicator">
+                        Abhiay is typing
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" placeholder="Type your message here...">
+                    <button class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple chat functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.querySelector('.chat-input input');
+            const sendButton = document.querySelector('.send-button');
+            const chatMessages = document.querySelector('.chat-messages');
+            const typingIndicator = document.querySelector('.typing-indicator');
+            
+            // Function to add a new message
+            function addMessage(text, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user' : 'bot');
+                
+                const messageTime = new Date();
+                const timeString = messageTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                messageDiv.innerHTML = `
+                    <p>${text}</p>
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Function to simulate bot response
+            function botResponse(userMessage) {
+                // Hide typing indicator
+                typingIndicator.style.display = 'none';
+                
+                // Simple response logic based on user input
+                let response = "I'm here to listen. Could you tell me more about that?";
+                
+                if (userMessage.toLowerCase().includes('stress') || userMessage.toLowerCase().includes('anxious')) {
+                    response = "I understand that stress can be overwhelming. Have you tried any relaxation techniques like deep breathing?";
+                } else if (userMessage.toLowerCase().includes('sad') || userMessage.toLowerCase().includes('down')) {
+                    response = "I'm sorry you're feeling this way. It's okay to not be okay sometimes. Would you like to talk about what's bothering you?";
+                } else if (userMessage.toLowerCase().includes('happy') || userMessage.toLowerCase().includes('good')) {
+                    response = "That's wonderful to hear! I'm glad you're feeling positive today. What's contributing to your good mood?";
+                }
+                
+                // Add a slight delay to simulate typing
+                setTimeout(() => {
+                    addMessage(response, false);
+                }, 1000);
+            }
+            
+            // Send message when button is clicked
+            sendButton.addEventListener('click', function() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    
+                    // Show typing indicator
+                    typingIndicator.style.display = 'flex';
+                    
+                    // Get bot response after a short delay
+                    setTimeout(() => {
+                        botResponse(message);
+                    }, 1500);
+                }
+            });
+            
+            // Send message when Enter key is pressed
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+            
+            // Sample conversation starter after a delay
+            setTimeout(() => {
+                addMessage("Hi there! I'm Abhiay, your mental wellness companion. How are you feeling today?", false);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

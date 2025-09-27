@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Mirror - Aura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Layout */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #8B5FBF 0%, #4c72e3 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-item.active a {
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, 
+                rgba(224, 231, 255, 0.5) 0%,
+                rgba(243, 232, 255, 0.5) 25%,
+                rgba(252, 231, 243, 0.5) 50%,
+                rgba(209, 250, 229, 0.5) 75%,
+                rgba(204, 251, 241, 0.5) 100%);
+        }
+        
+        /* Header with Icon */
+        .header {
+            background: linear-gradient(135deg, #6C8EF5 0%, #8B5FBF 100%);
+            color: white;
+            padding: 25px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        /* Emotion Mirror Content - Increased Width */
+        .emotion-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .content-container {
+            max-width: 1400px; /* Increased from 1200px to 1400px */
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .icon-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .main-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366F1 0%, #A855F7 25%, #EC4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-icon i {
+            font-size: 32px;
+            color: white;
+        }
+        
+        .page-title {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4F46E5 0%, #9333EA 50%, #DB2777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .page-description {
+            font-size: 20px;
+            color: #666;
+            max-width: 1000px; /* Increased width */
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Cards Layout - Wider Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px; /* Increased gap */
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1200px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-title i {
+            color: #6366F1;
+            font-size: 20px;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 1px solid rgba(199, 210, 254, 0.5);
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #6366F1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4F46E5 0%, #9333EA 50%, #DB2777 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Reflection Card */
+        .reflection-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            padding: 40px;
+        }
+        
+        .placeholder-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .placeholder-icon i {
+            font-size: 40px;
+            color: #A855F7;
+        }
+        
+        .placeholder-text {
+            font-size: 18px;
+            color: #888;
+        }
+        
+        /* How-to Section - Wider */
+        .how-to-section {
+            margin-top: 50px;
+        }
+        
+        .how-to-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        .how-to-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px; /* Increased gap */
+        }
+        
+        @media (max-width: 768px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #6366F1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .step-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* Reflection Content */
+        .reflection-content {
+            padding: 20px;
+            line-height: 1.7;
+            font-size: 16px;
+            color: #444;
+        }
+        
+        .reflection-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #4F46E5;
+        }
+        
+        .reflection-text {
+            margin-bottom: 15px;
+        }
+        
+        .reflection-meta {
+            font-style: italic;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-top: 15px;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                margin-bottom: 0;
+                margin-right: 10px;
+            }
+            
+            .user-profile {
+                display: none;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .page-description {
+                font-size: 16px;
+            }
+            
+            .cards-container {
+                gap: 20px;
+            }
+        }
+        
+        /* Animation for reflection generation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #6366F1;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="logo-text">Aura</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="fend.html">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="abhiay.html">
+                        <i class="fas fa-robot nav-icon"></i>
+                        <span>Abhiay</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="emotion-mirror.html">
+                        <i class="fas fa-smile nav-icon"></i>
+                        <span>Emotion Mirror</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="stress-relief.html">
+                        <i class="fas fa-spa nav-icon"></i>
+                        <span>Stress Relief</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="meditation-yoga.html">
+                        <i class="fas fa-leaf nav-icon"></i>
+                        <span>Meditation & Yoga</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div>Student</div>
+                    <div style="font-size: 12px; opacity: 0.8;">Your wellness journey</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header with Icon -->
+            <div class="header">
+                <div class="header-icon">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="header-content">
+                    <h1>Emotion Mirror <i class="fas fa-heart" style="font-size: 28px;"></i></h1>
+                    <p>Share your thoughts and feelings, and receive a creative, supportive reflection</p>
+                </div>
+            </div>
+            
+            <!-- Emotion Mirror Content -->
+            <div class="emotion-content">
+                <div class="content-container">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="icon-container">
+                            <div class="main-icon">
+                                <i class="fas fa-sparkles"></i>
+                            </div>
+                        </div>
+                        <h1 class="page-title">Emotion Mirror</h1>
+                        <p class="page-description">Share your thoughts and feelings, and receive a creative, supportive reflection that mirrors your emotional experience. This tool helps you gain insight into your emotions through metaphorical interpretations.</p>
+                    </div>
+                    
+                    <!-- Cards Container -->
+                    <div class="cards-container">
+                        <!-- Share Your Heart Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-heart"></i>
+                                    Share Your Heart
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="emotion-text">What's going through your mind right now? Share anything - a feeling, thought, experience, or moment.</label>
+                                    <textarea id="emotion-text" placeholder="Today I feel like I'm walking through fog, unsure of where I'm going..."></textarea>
+                                    <p class="hint">Press Ctrl+Enter to generate your reflection</p>
+                                </div>
+                                <button id="generate-btn" class="btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Create My Reflection
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Your Reflection Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-sparkles"></i>
+                                    Your Reflection
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="reflection-container">
+                                    <div class="reflection-placeholder">
+                                        <div class="placeholder-icon">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <p class="placeholder-text">Your reflection will appear here like ripples in a calm pond</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- How-to Section -->
+                    <div class="how-to-section">
+                        <div class="how-to-card">
+                            <h3 class="how-to-title">How to use the Emotion Mirror</h3>
+                            <div class="steps-container">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <p class="step-text">Share your thoughts, feelings, or experiences honestly. The more open you are, the more meaningful your reflection will be.</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <p class="step-text">Receive a creative, supportive metaphorical reflection that helps you see your emotions from a new perspective.</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <p class="step-text">Use the reflection for self-understanding and validation. Reflect on how the metaphor relates to your current situation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emotionText = document.getElementById('emotion-text');
+            const generateBtn = document.getElementById('generate-btn');
+            const reflectionContainer = document.getElementById('reflection-container');
+            
+            // Sample reflections for different emotions
+            const reflections = {
+                stress: {
+                    title: "Navigating Through Fog",
+                    content: "I hear the uncertainty in your words, like walking through a dense fog where each step feels tentative. This fog, while disorienting, also holds a quiet beauty - it forces us to slow down, to notice the small details we might otherwise miss. The path will clear in time, and until then, trust that even small steps forward are progress.",
+                    metaphor: "Like a river finding its way around obstacles, your emotions are flowing exactly as they need to."
+                },
+                sadness: {
+                    title: "Gentle Rain on a Quiet Afternoon",
+                    content: "Your feelings remind me of a gentle, persistent rain - not a storm, but a soft shower that washes over everything. There's a tenderness in this kind of sadness, a space where growth happens quietly beneath the surface. The rain will pass, and what remains will be cleansed and ready for new beginnings.",
+                    metaphor: "Just as the earth needs both sun and rain, our hearts need all emotions to grow fully."
+                },
+                anxiety: {
+                    title: "Butterflies Learning to Fly",
+                    content: "I sense the flutter of anxiety, like butterflies newly emerged, testing their wings with both excitement and trepidation. This energy, while unsettling, is also full of potential. Each butterfly eventually finds its rhythm, learning that the air can support its flight. Your anxious feelings are messengers, asking you to pay attention to what matters most.",
+                    metaphor: "Anxiety is often the price we pay for imagination - it means you care deeply about what might be."
+                },
+                happiness: {
+                    title: "Sunlight Through Leaves",
+                    content: "Your joy shines through like dappled sunlight filtering through trees - warm, golden, and full of life. This lightness is a gift, a reminder of the beauty that exists in ordinary moments. Savor this feeling, let it fill you up, and know that it's okay to simply enjoy being happy.",
+                    metaphor: "Happiness is not the absence of problems, but the ability to deal with them with a light heart."
+                },
+                confusion: {
+                    title: "Crossroads in a Forest",
+                    content: "I understand the feeling of being at a crossroads, where every path seems equally uncertain. This is not a sign of being lost, but rather an opportunity to pause and listen to your inner compass. The forest may be dense, but it's also full of wisdom if we're quiet enough to hear it.",
+                    metaphor: "Confusion is the doorway to clarity - we must pass through it to reach understanding."
+                },
+                default: {
+                    title: "Your Emotional Landscape",
+                    content: "Thank you for sharing what's in your heart. Your emotions create a unique landscape within you - sometimes mountainous with challenges, sometimes peaceful like a calm lake. Whatever terrain you're navigating today, remember that it's all part of your journey. Your feelings are valid messengers, here to guide you toward greater self-understanding.",
+                    metaphor: "Emotions are like weather patterns - they come and go, but you are the sky that holds them all."
+                }
+            };
+            
+            // Generate reflection based on text content
+            function generateReflection(text) {
+                const lowerText = text.toLowerCase();
+                
+                if (lowerText.includes('stress') || lowerText.includes('overwhelm') || lowerText.includes('pressure')) {
+                    return reflections.stress;
+                } else if (lowerText.includes('sad') || lowerText.includes('down') || lowerText.includes('hurt')) {
+                    return reflections.sadness;
+                } else if (lowerText.includes('anxious') || lowerText.includes('worry') || lowerText.includes('nervous')) {
+                    return reflections.anxiety;
+                } else if (lowerText.includes('happy') || lowerText.includes('joy') || lowerText.includes('excited')) {
+                    return reflections.happiness;
+                } else if (lowerText.includes('confus') || lowerText.includes('uncertain') || lowerText.includes('lost')) {
+                    return reflections.confusion;
+                } else {
+                    return reflections.default;
+                }
+            }
+            
+            // Display reflection with typing effect
+            function displayReflection(reflection) {
+                reflectionContainer.innerHTML = `
+                    <div class="typing-indicator">
+                        <span>Creating your reflection</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Simulate typing delay
+                setTimeout(() => {
+                    reflectionContainer.innerHTML = `
+                        <div class="reflection-content fade-in">
+                            <h4 class="reflection-title">${reflection.title}</h4>
+                            <p class="reflection-text">${reflection.content}</p>
+                            <div class="reflection-meta">${reflection.metaphor}</div>
+                        </div>
+                    `;
+                }, 2000);
+            }
+            
+            // Handle generate button click
+            generateBtn.addEventListener('click', function() {
+                const text = emotionText.value.trim();
+                
+                if (text) {
+                    const reflection = generateReflection(text);
+                    displayReflection(reflection);
+                } else {
+                    alert('Please share your thoughts or feelings first.');
+                    emotionText.focus();
+                }
+            });
+            
+            // Handle Ctrl+Enter shortcut
+            emotionText.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    generateBtn.click();
+                }
+            });
+            
+            // Enable button when text is entered
+            emotionText.addEventListener('input', function() {
+                generateBtn.disabled = !this.value.trim();
+            });
+            
+            // Initialize button state
+            generateBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
